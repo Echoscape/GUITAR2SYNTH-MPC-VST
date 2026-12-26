@@ -64,7 +64,7 @@ mpc::PluginInfo makeInfo()
 {
     mpc::PluginInfo i;
     i.name = "Guitar2Synth"; i.vendor = "ECHOSCAPE"; i.uniqueId = MPC_FOURCC('E', 'c', 'G', '2');
-    i.version = 1000; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2;
+    i.version = 1100; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2;
     return i;
 }
 

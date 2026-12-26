@@ -8,12 +8,12 @@
 
 | File | For |
 |---|---|
-| [Guitar2Synth-1.0.0-MPC-Gen1.zip](releases/Guitar2Synth-1.0.0-MPC-Gen1.zip) | MPC X, X SE, Live, Live II, One, One+, Key 61, Key 37, Force |
-| [Guitar2Synth-1.0.0-MPC-Gen2.zip](releases/Guitar2Synth-1.0.0-MPC-Gen2.zip) | MPC Live III, XL, One Gen 2, Key 37 Gen 2, MPC Sample |
+| [Guitar2Synth-1.1.0-MPC-Gen1.zip](releases/Guitar2Synth-1.1.0-MPC-Gen1.zip) | MPC X, X SE, Live, Live II, One, One+, Key 61, Key 37, Force |
+| [Guitar2Synth-1.1.0-MPC-Gen2.zip](releases/Guitar2Synth-1.1.0-MPC-Gen2.zip) | MPC Live III, XL, One Gen 2, Key 37 Gen 2, MPC Sample |
 
 Needs MPC OS 3.10.1 or later (MPC Sample: 1.4.0). Each zip has an INSTALL.txt.
 
-> **Version 1.0.0 has not been played on an MPC yet.** It passes the SDK's checks and its own tests on a computer, including
+> **Version 1.1.0 has not been played on an MPC yet.** It passes the SDK's checks and its own tests on a computer, including
 > recordings of real guitars. Processor load on an MPC is not measured.
 
 ## Screenshots
@@ -34,13 +34,9 @@ Needs MPC OS 3.10.1 or later (MPC Sample: 1.4.0). Each zip has an INSTALL.txt.
 
 ![SOUNDS page](images/sounds.png)
 
-**DRIVE**
+**FX**
 
-![DRIVE page](images/drive.png)
-
-**SPACE**
-
-![SPACE page](images/space.png)
+![FX page](images/fx.png)
 
 ## Playing it
 
@@ -56,13 +52,12 @@ It also works on recorded guitar, and on other melodic audio.
 
 | Page | |
 |---|---|
-| **PLAY** | Levels of the guitar, synth, SoundFont and output; tracking; main tone and effect controls |
+| **PLAY** | Levels of the guitar, synth, SoundFont and output; tracking |
 | **OSC** | Three oscillators: saw, square, pulse, triangle, sine, super saw, organ, tuned noise. ±2 octaves each, glide |
-| **FILTER** | Low-pass 24/12, band-pass, high-pass with its own envelope. **Gtr Filter** puts the guitar itself through it, as an envelope filter. **Talk** is a vowel filter that picking can move |
-| **MOD** | Level envelope, **Hold** (a chord rings until your next phrase), and an LFO to pitch, cutoff, volume and shape |
+| **FILTER** | Low-pass 24/12, band-pass, high-pass with its own envelope. **Gtr Filter** puts the guitar itself through it, as an envelope filter. **Talk** is a vowel filter that picking can move. Level envelope and **Hold** (a chord rings until your next phrase) |
+| **MOD** | LFO to pitch, cutoff, volume and shape; chorus |
 | **SOUNDS** | A SoundFont that plays the same notes as the synth |
-| **DRIVE** | Warm, tube, fuzz, fold and crush distortion; chorus |
-| **SPACE** | Tempo-synced or free delay with ping-pong; reverb |
+| **FX** | Warm, tube, fuzz, fold and crush distortion; tempo-synced or free delay with ping-pong; reverb |
 
 There are 27 presets. **Dynamics** sets how much the synth follows the string: at 100 % it dies away like the guitar, at 0 %
 it stays full like an organ until the note ends.
@@ -102,10 +97,11 @@ python tools/build.py <this folder>          # in the SDK folder
 python tools/make_zips.py                    # here: releases/*.zip
 ```
 
-`tools/art.py` draws the pages. `tests/tracker_test.cpp` and `tests/plugin_test.cpp` check the tracking and the whole plugin;
+`python tools/art.py` draws the pages, knobs, faders and switches (needs Pillow and numpy). `tests/tracker_test.cpp` and `tests/plugin_test.cpp` check the tracking and the whole plugin;
 the command to build each is at the top of the file.
 
 ## Credits
 
 By ECHOSCAPE, MIT license. Inspired by guitar synth pedals; it contains no code, samples or firmware from any of them.
 The tracking was checked against recordings from [GuitarSet](https://guitarset.weebly.com/) (CC BY 4.0), which are not included.
+The artwork is original, drawn by `tools/art.py`, around the Echoscape logo in `art/`. Its lettering uses the open fonts in `tools/fonts`.
