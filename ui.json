@@ -1,0 +1,426 @@
+{
+  "kit": {
+    "theme": "mpc-red",
+    "accent": "ffde2c26"
+  },
+  "qlinkGroups": "columns",
+  "style": {
+    "background": "ff201f1e",
+    "accent": "fff6c428",
+    "text": "fff4f1e8",
+    "muted": "ffc9c5bb"
+  },
+  "pages": [
+    {
+      "name": "PLAY",
+      "background": "page_play.png",
+      "controls": [
+        {
+          "param": "Guitar",
+          "widget": "fader"
+        },
+        {
+          "param": "Tracking",
+          "widget": "switch"
+        },
+        "empty",
+        "empty",
+        {
+          "param": "Synth",
+          "widget": "fader"
+        },
+        {
+          "param": "Input",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        {
+          "param": "SoundFont",
+          "widget": "fader"
+        },
+        {
+          "param": "Gate",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        {
+          "param": "Output",
+          "widget": "fader"
+        },
+        {
+          "param": "Guitar FX",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "OSC",
+      "background": "page_osc.png",
+      "controls": [
+        {
+          "param": "Wave 1",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Wave 2",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Wave 3",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Detune",
+          "widget": "knob"
+        },
+        {
+          "param": "Pitch 1",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Pitch 2",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Pitch 3",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Width",
+          "widget": "knob"
+        },
+        {
+          "param": "Level 1",
+          "widget": "fader"
+        },
+        {
+          "param": "Level 2",
+          "widget": "fader"
+        },
+        {
+          "param": "Level 3",
+          "widget": "fader"
+        },
+        {
+          "param": "Spread",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "Glide",
+          "widget": "knob"
+        }
+      ],
+      "art": [
+        {
+          "image": "wave1.png",
+          "x": 23,
+          "y": 497,
+          "w": 278,
+          "h": 107,
+          "param": "Wave 1",
+          "frames": 8
+        },
+        {
+          "image": "wave2.png",
+          "x": 343,
+          "y": 497,
+          "w": 278,
+          "h": 107,
+          "param": "Wave 2",
+          "frames": 8
+        },
+        {
+          "image": "wave3.png",
+          "x": 663,
+          "y": 497,
+          "w": 278,
+          "h": 107,
+          "param": "Wave 3",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "name": "FILTER",
+      "background": "page_filter.png",
+      "art": [
+        {
+          "image": "mouth.png",
+          "x": 734,
+          "y": 497,
+          "w": 136,
+          "h": 107,
+          "param": "Vowel",
+          "frames": 9
+        }
+      ],
+      "controls": [
+        {
+          "param": "Filter",
+          "widget": "switch"
+        },
+        {
+          "param": "Env Amt",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Talk",
+          "widget": "fader"
+        },
+        {
+          "param": "Dynamics",
+          "widget": "knob"
+        },
+        {
+          "param": "Cutoff",
+          "widget": "knob"
+        },
+        {
+          "param": "Env Attack",
+          "widget": "knob"
+        },
+        {
+          "param": "Vowel",
+          "widget": "knob"
+        },
+        {
+          "param": "Attack",
+          "widget": "knob"
+        },
+        {
+          "param": "Reso",
+          "widget": "knob"
+        },
+        {
+          "param": "Env Decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Talk Env",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Release",
+          "widget": "knob"
+        },
+        {
+          "param": "Key Track",
+          "widget": "knob"
+        },
+        {
+          "param": "Gtr Filter",
+          "widget": "knob"
+        },
+        "empty",
+        {
+          "param": "Hold",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "MOD",
+      "background": "page_mod.png",
+      "art": [
+        {
+          "image": "lfo.png",
+          "x": 983,
+          "y": 45,
+          "w": 278,
+          "h": 258,
+          "param": "LFO Wave",
+          "frames": 5
+        }
+      ],
+      "controls": [
+        {
+          "param": "LFO Wave",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "LFO Pitch",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Rate",
+          "widget": "knob"
+        },
+        "empty",
+        {
+          "param": "LFO Sync",
+          "widget": "switch"
+        },
+        {
+          "param": "LFO Cutoff",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Dep",
+          "widget": "knob"
+        },
+        "empty",
+        {
+          "param": "LFO Rate",
+          "widget": "knob",
+          "visibleWhen": {
+            "param": "LFO Sync",
+            "choice": "Off"
+          }
+        },
+        {
+          "param": "LFO Volume",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus",
+          "widget": "fader"
+        },
+        "empty",
+        {
+          "param": "LFO Div",
+          "widget": "knob",
+          "overlay": "menu",
+          "visibleWhen": {
+            "param": "LFO Sync",
+            "choice": "On"
+          }
+        },
+        {
+          "param": "LFO Shape",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "SOUNDS",
+      "background": "page_sounds.png",
+      "controls": [
+        {
+          "param": "Font",
+          "widget": "knob"
+        },
+        {
+          "param": "SoundFont",
+          "widget": "fader"
+        },
+        "empty",
+        "empty",
+        {
+          "param": "Sound",
+          "widget": "knob"
+        },
+        {
+          "param": "SF Attack",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        {
+          "param": "SF Octave",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "SF Release",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        {
+          "param": "SF Pitch",
+          "widget": "switch"
+        },
+        {
+          "param": "SF Tone",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "FX",
+      "background": "page_fx.png",
+      "controls": [
+        {
+          "param": "Drive Type",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Delay Sync",
+          "widget": "switch"
+        },
+        {
+          "param": "Delay Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Rev Decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "Ping Pong",
+          "widget": "switch"
+        },
+        {
+          "param": "Rev Damp",
+          "widget": "knob"
+        },
+        {
+          "param": "Drive Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Delay Time",
+          "widget": "knob",
+          "visibleWhen": {
+            "param": "Delay Sync",
+            "choice": "Off"
+          }
+        },
+        {
+          "param": "Delay",
+          "widget": "fader"
+        },
+        {
+          "param": "Reverb",
+          "widget": "fader"
+        },
+        {
+          "param": "Drive Mix",
+          "widget": "fader"
+        },
+        {
+          "param": "Delay Div",
+          "widget": "knob",
+          "overlay": "menu",
+          "visibleWhen": {
+            "param": "Delay Sync",
+            "choice": "On"
+          }
+        }
+      ]
+    }
+  ]
+}
