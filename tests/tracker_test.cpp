@@ -2,6 +2,7 @@
 //   g++ -std=c++17 -O2 -Isrc -Itests tests/tracker_test.cpp -o /tmp/tracker_test && /tmp/tracker_test
 // SPDX-License-Identifier: MIT
 #include "tracker.h"
+#include "bass.h"
 #include "guitar.h"
 #include <chrono>
 #include <cstdio>
@@ -62,6 +63,31 @@ int main()
                 check(held > 0.9f && r.latencyMs > 0 && r.latencyMs < 50 && r.falseMs < 60, "single note");
             }
         std::printf("%s: average %.1f ms, worst %.1f ms\n", mono ? "mono" : "poly", sum / (float)count, worst);
+    }
+
+    // Bass: low B to the top of a 6-string's high C, also through a rig that loses the lows
+    for (int thin = 0; thin < 2; ++thin)
+    {
+        float worst = 0, sum = 0; int count = 0;
+        for (int n = 23; n <= 72; ++n)
+            for (float amp : { 0.5f, 0.12f })
+            {
+                std::vector<float> x((size_t)(SR * 1.6f), 0.0f);
+                testgtr::pluck(x, SR, 0.1f, (float)n, amp, 1.5f, (unsigned)n);
+                if (thin) for (int p = 0; p < 2; ++p) { const float a = 1.0f - std::exp(-6.2831853f * 100.0f / SR); float lp = 0; for (float& s : x) { lp += a * (s - lp); s -= lp; } }
+                g2s::BassTracker t; t.prepare(SR); t.setup(0.004f);
+                float latency = -1; int looks = 0, right = 0;
+                for (size_t i = 0; i < x.size(); ++i)
+                {
+                    if (!t.push(x[i])) continue;
+                    const float sec = (float)i / SR; const bool hit = t.voice().on && std::fabs(hzNote(t.voice().hz) - (float)n) < 0.2f;
+                    if (hit && latency < 0) latency = (sec - 0.1f) * 1000.0f;
+                    if (sec > 0.2f && sec < 0.7f) { ++looks; right += hit; }
+                }
+                check(right > looks * 9 / 10 && latency > 0 && latency < 60, "bass note");
+                worst = std::max(worst, latency); sum += latency; ++count;
+            }
+        std::printf("bass%s: average %.1f ms, worst %.1f ms\n", thin ? ", thin" : "", sum / (float)count, worst);
     }
 
     struct Chord { const char* name; std::vector<int> notes; };

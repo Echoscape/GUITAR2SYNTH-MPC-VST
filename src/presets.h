@@ -49,4 +49,8 @@ void Guitar2Synth::addPresets()
     preset("SF Bells + Gtr", { {kGuitar, 70}, {kSynth, 0}, {kSounds, 55}, {kSound, starter(12)}, {kSfOctave, 1}, {kSfBend, 1}, {kSfRelease, 2500}, {kReverb, 50}, {kDecay, 6} });
     // The effects alone
     preset("FX Only", { {kGuitar, 90}, {kSynth, 0}, {kDriveMix, 60}, {kDriveType, Tube}, {kDrive, 35}, {kChorus, 30}, {kDelay, 25}, {kReverb, 25}, {kFeedback, 40} });
+    // For bass. They ask for Mono; when Tracking is on Bass it stays there, as with every preset.
+    preset("Deep Sub", { {kMode, Mono}, {kGuitar, 60}, {kSynth, 60}, {kWave1, Sine}, {kWave2, Triangle}, {kLevel2, 40}, {kDetune, 0}, {kCutoff, 700}, {kEnvAmt, 0}, {kReso, 0}, {kDynamics, 50}, {kSpread, 0} });
+    preset("Bass Growl", { {kMode, Mono}, {kWave1, Saw}, {kWave2, Square}, {kDetune, 6}, {kCutoff, 420}, {kReso, 50}, {kEnvAmt, 55}, {kEnvDecay, 260}, {kSpread, 0}, {kRelease, 80}, {kDriveMix, 50}, {kDriveType, Tube}, {kDrive, 35} });
+    preset("Bass + Octave Up", { {kMode, Mono}, {kGuitar, 75}, {kSynth, 45}, {kWave1, Super}, {kPitch1, 12}, {kWave2, Pulse}, {kPitch2, 12}, {kCutoff, 2600}, {kEnvAmt, 20}, {kSpread, 0}, {kRelease, 160}, {kChorus, 35}, {kReverb, 15} });
 }

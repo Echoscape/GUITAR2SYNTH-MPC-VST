@@ -120,6 +120,21 @@ int main(int argc, char** argv)
     p.set(kSfBend, 1); ready(p); o = run(p, single);
     check(tone(o.l, (size_t)(1.2 * kSr), win, midiHz(57)) > tone(o.l, (size_t)(1.2 * kSr), win, midiHz(59)), "Fixed pitch ignores the bend");
 
+    // Bass: every open string of a 6-string and the top of its high C, and the mode survives a change of preset
+    p.setProgram(0); p.set(kMode, kBass);
+    for (int preset : { 5, 0 }) { p.setProgram(preset); check(p.getInt(kMode) == kBass, "Bass stays on when a preset is chosen"); }
+    p.set(kWave1, 4); p.set(kLevel2, 0); p.set(kDynamics, 0);
+    for (float n : { 23.0f, 28.0f, 33.0f, 38.0f, 43.0f, 48.0f, 72.0f })
+    {
+        std::vector<float> note((size_t)(2 * kSr), 0.0f); pluck(note, kSr, 0.1f, n, 0.3f, 1.8f, 7);
+        ready(p); o = run(p, note); const size_t at = (size_t)(0.3 * kSr);
+        const float e = centsOff(o.l, at, win, midiHz(n));
+        check(std::fabs(e) <= 12 && tone(o.l, at, win, midiHz(n)) > 0.01f, "bass note " + std::to_string((int)n) + ", off by " + std::to_string((int)e) + " cents");
+    }
+    p.set(kMode, kPoly); ready(p); o = run(p, chord);
+    check(tone(o.l, held, win, midiHz(48)) > 0.05f && tone(o.l, held, win, midiHz(55)) > 0.05f, "switching back to Poly plays chords again");
+    { p.set(kMode, kMono); const std::vector<uint8_t> state = p.internalSaveState(); p.set(kMode, kBass); p.internalLoadState(state.data(), state.size()); check(p.getInt(kMode) == kMono, "a project's own mode comes back"); }
+
     // Hold, and changing sound while playing
     p.setProgram(0); p.set(kHold, 1); ready(p); o = run(p, chord);
     check(rms(o.l, (size_t)(4 * kSr), (size_t)(4.5 * kSr)) > 0.01f, "Hold keeps the chord after the guitar stops");

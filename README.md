@@ -1,6 +1,6 @@
 # Guitar2Synth
 
-**Turns a guitar into a polyphonic synthesizer on Akai MPC standalone. It works from the guitar's audio alone: no special pickup, no MIDI.**
+**Turns a guitar or a bass into a synthesizer on Akai MPC standalone. It works from the guitar's audio alone: no special pickup, no MIDI.**
 
 ![Guitar2Synth](images/play.png)
 
@@ -8,12 +8,12 @@
 
 | File | For |
 |---|---|
-| [Guitar2Synth-1.1.0-MPC-Gen1.zip](releases/Guitar2Synth-1.1.0-MPC-Gen1.zip) | MPC X, X SE, Live, Live II, One, One+, Key 61, Key 37, Force |
-| [Guitar2Synth-1.1.0-MPC-Gen2.zip](releases/Guitar2Synth-1.1.0-MPC-Gen2.zip) | MPC Live III, XL, One Gen 2, Key 37 Gen 2, MPC Sample |
+| [Guitar2Synth-1.2.0-MPC-Gen1.zip](releases/Guitar2Synth-1.2.0-MPC-Gen1.zip) | MPC X, X SE, Live, Live II, One, One+, Key 61, Key 37, Force |
+| [Guitar2Synth-1.2.0-MPC-Gen2.zip](releases/Guitar2Synth-1.2.0-MPC-Gen2.zip) | MPC Live III, XL, One Gen 2, Key 37 Gen 2, MPC Sample |
 
 Needs MPC OS 3.10.1 or later (MPC Sample: 1.4.0). Each zip has an INSTALL.txt.
 
-> **Version 1.1.0 has not been played on an MPC yet.** It passes the SDK's checks and its own tests on a computer, including
+> **Version 1.2.0 has not been played on an MPC yet.** It passes the SDK's checks and its own tests on a computer, including
 > recordings of real guitars. Processor load on an MPC is not measured.
 
 ## Screenshots
@@ -44,7 +44,8 @@ Needs MPC OS 3.10.1 or later (MPC Sample: 1.4.0). Each zip has an INSTALL.txt.
 2. Add Guitar2Synth as an **insert effect**. It is not an instrument: MPC effects hear audio but receive no MIDI, and
    instruments receive MIDI but no audio, so the plugin does its own note detection.
 3. On **PLAY**, raise **Input** if quiet notes are missed, and raise **Gate** if noise or handling starts notes.
-4. Use **Mono** for bass lines and solos, **Poly** for chords.
+4. Set **Tracking**: **Poly** for chords, **Mono** for solos, **Bass** for a 4-, 5- or 6-string bass. Bass stays on when you
+   change presets.
 
 It also works on recorded guitar, and on other melodic audio.
 
@@ -59,7 +60,7 @@ It also works on recorded guitar, and on other melodic audio.
 | **SOUNDS** | A SoundFont that plays the same notes as the synth |
 | **FX** | Warm, tube, fuzz, fold and crush distortion; tempo-synced or free delay with ping-pong; reverb |
 
-There are 27 presets. **Dynamics** sets how much the synth follows the string: at 100 % it dies away like the guitar, at 0 %
+There are 30 presets. **Dynamics** sets how much the synth follows the string: at 100 % it dies away like the guitar, at 0 %
 it stays full like an organ until the note ends.
 
 ## SoundFonts
@@ -86,7 +87,15 @@ Measured on a computer:
   double stops.
 - **An octave played together with its lower note** is heard as one note.
 - It works best with a clean signal, before any distortion, and with strings damped when you are not playing them.
-- Low tunings are followed down to F1 (44 Hz). The lowest notes take longer, up to about 60 ms.
+- In Poly and Mono, low tunings are followed down to F1 (44 Hz). The lowest notes take longer, up to about 60 ms.
+
+**Bass** follows one note at a time from B0 (31 Hz) to C5 (523 Hz), the whole range of a 6-string in standard tuning:
+
+- **Correct notes:** 99 % of the time on 90 seconds of electric bass riffs, and 93 to 100 % on 21 recordings of plucked double
+  bass. With everything below 100 Hz rolled off, the electric bass stayed at 99 %.
+- **Delay:** typically 40 to 60 ms around the low E, 40 to 75 ms around the low B and 20 to 35 ms on the higher strings.
+- No recording of a real low B string was available: those notes were tested by slowing down recordings of the E string and with a
+  simulated string.
 
 ## Building
 
@@ -103,5 +112,6 @@ the command to build each is at the top of the file.
 ## Credits
 
 By ECHOSCAPE, MIT license. Inspired by guitar synth pedals; it contains no code, samples or firmware from any of them.
-The tracking was checked against recordings from [GuitarSet](https://guitarset.weebly.com/) (CC BY 4.0), which are not included.
+The tracking was checked against recordings from [GuitarSet](https://guitarset.weebly.com/) (CC BY 4.0), an [electric bass recording](https://archive.org/details/SoundSamplesFromAriaProIiSbBlacknGoldIBassGuitar) (CC0)
+and double bass from the [University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/), none of which are included.
 The artwork is original, drawn by `tools/art.py`, around the Echoscape logo in `art/`. Its lettering uses the open fonts in `tools/fonts`.
