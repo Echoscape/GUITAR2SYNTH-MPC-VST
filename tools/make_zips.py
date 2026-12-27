@@ -24,6 +24,7 @@ PLAY
 2. Make an audio track, choose that input, and turn its monitor on.
 3. Add Guitar2Synth as an insert effect on the track. It is not an instrument and does not take MIDI.
 4. On the PLAY page, raise Input if quiet notes are missed; raise Gate if noise starts notes.
+5. Set Tracking to Poly for chords, Mono for solos, or Bass for a 4-, 5- or 6-string bass.
 
 YOUR OWN SOUNDFONTS
 Make a folder named SoundFonts next to the VST2 Plugins folder, copy .sf2 files into it and load the plugin again.

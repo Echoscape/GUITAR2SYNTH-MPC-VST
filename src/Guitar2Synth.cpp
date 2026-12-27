@@ -26,6 +26,7 @@
 #include "fx.h"
 #include "sf2.h"
 #include "tracker.h"
+#include "bass.h"
 #include "voice.h"
 
 #include <chrono>
@@ -59,12 +60,13 @@ enum ParamIndex
     kDecay, kDamp, kReverb,
     kNumParams
 };
+enum Mode { kPoly = 0, kMono, kBass };
 
 mpc::PluginInfo makeInfo()
 {
     mpc::PluginInfo i;
     i.name = "Guitar2Synth"; i.vendor = "ECHOSCAPE"; i.uniqueId = MPC_FOURCC('E', 'c', 'G', '2');
-    i.version = 1100; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2;
+    i.version = 1200; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2;
     return i;
 }
 
@@ -103,7 +105,7 @@ public:
         addParam(floatParam("output", "Output", -36, 12, 0, "dB", 1));
         addParam(floatParam("input", "Input", -12, 30, 0, "dB", 1));          // into the tracker, filter and dry path
         addParam(floatParam("gate", "Gate", -65, -20, -42, "dB", 0));         // quieter than this is not a note
-        addParam(choiceParam("mode", "Tracking", { "Poly", "Mono" }, 0));
+        addParam(choiceParam("mode", "Tracking", { "Poly", "Mono", "Bass" }, 0));     // Bass is last: projects store the number
         addParam(floatParam("guitar", "Guitar", 0, 100, 0, "%", 0));
         addParam(floatParam("synth", "Synth", 0, 100, 80, "%", 0));
         addParam(floatParam("sounds", "SoundFont", 0, 100, 0, "%", 0));
@@ -191,7 +193,7 @@ public:
     {
         sr_ = (float)sampleRate;
         loadWanted();                                               // so a project or a bounce starts with its sound ready
-        tracker_.prepare(sr_);
+        tracker_.prepare(sr_); bass_.prepare(sr_);
         for (auto& v : voices_) v.prepare(sr_);
         sf_.prepare(sr_); talk_.prepare(sr_); chorus_.prepare(sr_); delay_.prepare(sr_); reverb_.prepare(sr_);
         for (SVF& f : gtrFilter_) f.setSampleRate(sr_);
@@ -200,15 +202,26 @@ public:
 
     void reset() override
     {
-        tracker_.reset();
+        tracker_.reset(); bass_.reset();
+        bassMode_ = getInt(kMode) == kBass;
         for (auto& v : voices_) v.kill();
         for (Slot& s : slots_) s = Slot();
-        for (int i = 0; i < g2s::kVoices; ++i) slots_[i].picks = tracker_.voice(i).picks;
+        for (int i = 0; i < g2s::kVoices; ++i) slots_[i].picks = heardVoice(i).picks;
         sf_.reset(); talk_.prepare(sr_); drive_.reset(); chorus_.reset(); delay_.reset(); reverb_.reset();
         for (SVF& f : gtrFilter_) f.reset();
         lfoPhase_ = 0.0f; follow_ = 0.0f; talkEnv_ = 0.0f; sfFade_ = 1.0f; sfLp_[0] = sfLp_[1] = 0.0f; lastHz_ = 0.0f;
         gInput_.snap(dbToGain(get(kInput))); gGuitar_.snap(get(kGuitar) * 0.01f); gSynth_.snap(get(kSynth) * 0.01f);
         gSounds_.snap(get(kSounds) * 0.01f); gOut_.snap(dbToGain(get(kOutput)));
+    }
+
+    // Bass says which instrument is plugged in, so choosing another preset must not switch it off. A saved project
+    // restores its own mode after its preset number, and the switch on the panel changes the mode alone.
+    void parameterChanged(int index, float plain) override
+    {
+        if (index != kMode) return;
+        const bool byPreset = modeProgram_.exchange(currentProgram()) != currentProgram();
+        const int mode = (int)std::lround(plain), before = modeNow_.exchange(mode);
+        if (byPreset && before == kBass && mode != kBass) set(kMode, (float)kBass);
     }
 
     void process(mpc::ProcessContext& ctx) override
@@ -333,8 +346,15 @@ private:
     // ----- panel ------------------------------------------------------------------------------------------------
     void readPanel(const mpc::ProcessContext& ctx)
     {
-        mono_ = getInt(kMode) == 1;
+        const int mode = getInt(kMode);
+        mono_ = mode != kPoly;
+        if (bassMode_ != (mode == kBass))                           // the other tracker takes over with nothing sounding
+        {
+            bassMode_ = !bassMode_;
+            if (bassMode_) bass_.reset(); else tracker_.reset();
+        }
         tracker_.setup(dbToGain(get(kGate)), mono_);
+        bass_.setup(dbToGain(get(kGate)));
         const bool hold = getBool(kHold);
         if (hold_ && !hold) releaseFrozen();
         hold_ = hold;
@@ -414,13 +434,19 @@ private:
         return best;
     }
 
+    const g2s::TrackedVoice& heardVoice(int i) const
+    {
+        static const g2s::TrackedVoice silent;
+        return !bassMode_ ? tracker_.voice(i) : i == 0 ? bass_.voice() : silent;
+    }
+
     void followStrings()                                            // after every tracker update
     {
         bool anyBefore = false;
         for (const Slot& s : slots_) anyBefore |= s.on;
         for (int i = 0; i < g2s::kVoices; ++i)
         {
-            const g2s::TrackedVoice& t = tracker_.voice(i);
+            const g2s::TrackedVoice& t = heardVoice(i);
             Slot& s = slots_[i];
             const bool picked = t.picks != s.picks;
             const bool jumped = s.on && std::fabs(t.hz / std::max(1.0f, s.hz) - 1.0f) > 0.05f;
@@ -471,7 +497,7 @@ private:
         for (int i = 0; i < n; ++i)
         {
             guitar[i] = 0.5f * (inL[i] + inR[i]) * gInput_.process();
-            heard |= tracker_.push(guitar[i]);
+            heard |= bassMode_ ? bass_.push(guitar[i]) : tracker_.push(guitar[i]);
             const float e = std::fabs(guitar[i]);
             follow_ += (e > follow_ ? atk : rel) * (e - follow_);
         }
@@ -560,6 +586,9 @@ private:
 
     float sr_ = 44100.0f;
     g2s::Tracker tracker_;
+    g2s::BassTracker bass_;
+    bool  bassMode_ = false;
+    std::atomic<int> modeNow_{0}, modeProgram_{0};                  // the mode, and the preset chosen when it was last set
     g2s::SynthVoice voices_[kSynthVoices];
     g2s::VoiceSettings vs_;
     Slot  slots_[g2s::kVoices];

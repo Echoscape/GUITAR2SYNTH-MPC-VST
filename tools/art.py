@@ -471,7 +471,7 @@ def controls():
         ImageDraw.Draw(c.img).rectangle([v * SS for v in (x - 1.8, 8, x + 1.8, 40)], fill=BLACK + (255,))
         frames.append(c.image())
     strip(frames, "fader_h_uni.png")
-    for n, wd in ((2, 120), (4, 56)):
+    for n, wd in ((2, 120), (3, 77), (4, 56)):
         for on in (False, True):
             c = Wall(wd, 56, 660 + n)
             m, d = c.mask()

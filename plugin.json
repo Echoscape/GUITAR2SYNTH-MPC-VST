@@ -1,7 +1,7 @@
 {
   "name": "Guitar2Synth",
   "manufacturer": "ECHOSCAPE",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "format": "vst2",
   "sdk-version": "1.2",
   "kind": "effect",
