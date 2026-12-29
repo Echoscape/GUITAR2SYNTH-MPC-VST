@@ -13,8 +13,8 @@
 
 Needs MPC OS 3.10.1 or later (MPC Sample: 1.4.0). Each zip has an INSTALL.txt.
 
-> **Version 1.2.0 has not been played on an MPC yet.** It passes the SDK's checks and its own tests on a computer, including
-> recordings of real guitars. Processor load on an MPC is not measured.
+> **Tried on an MPC and works.** The tracking figures below were measured on a computer, including on recordings of real
+> guitars and basses. Processor load on an MPC is not measured.
 
 ## Screenshots
 
